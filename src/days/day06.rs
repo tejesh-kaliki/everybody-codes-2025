@@ -47,7 +47,7 @@ fn part2(input: &str) -> i32 {
     total
 }
 
-fn get_char_at(chars: &Vec<char>, index: i32, repeat: i32) -> Option<char> {
+fn get_char_at(chars: &[char], index: i32, repeat: i32) -> Option<char> {
     if index < 0 || index >= chars.len() as i32 * repeat {
         None
     } else {

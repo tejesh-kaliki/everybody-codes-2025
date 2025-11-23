@@ -16,7 +16,7 @@ pub fn run() {
 fn part1(input: &str) -> i32 {
     let start: i32 = input.trim().split("\n").next().unwrap().parse().unwrap();
     let end: i32 = input.trim().split("\n").last().unwrap().parse().unwrap();
-    return 2025 * start / end;
+    2025 * start / end
 }
 
 fn part2(input: &str) -> i64 {

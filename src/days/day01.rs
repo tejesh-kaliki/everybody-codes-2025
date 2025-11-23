@@ -50,7 +50,7 @@ fn part1(input: &str) -> String {
     }
 
     // your logic
-    names.iter().nth(current as usize).unwrap().to_string()
+    names.get(current as usize).unwrap().to_string()
 }
 
 fn part2(input: &str) -> String {
@@ -70,7 +70,7 @@ fn part2(input: &str) -> String {
     }
 
     // your logic
-    names.iter().nth(current as usize).unwrap().to_string()
+    names.get(current as usize).unwrap().to_string()
 }
 
 fn part3(input: &str) -> String {

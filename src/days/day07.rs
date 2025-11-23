@@ -108,7 +108,7 @@ fn part1(input: &str) -> String {
     let (names, rules) = read_input(input);
     names
         .iter()
-        .skip_while(|n| !rules.is_satisfied_by(&n))
+        .skip_while(|n| !rules.is_satisfied_by(n))
         .take(1)
         .next()
         .unwrap()
@@ -127,7 +127,7 @@ fn part2(input: &str) -> i32 {
 
 fn part3(input: &str) -> i32 {
     let (names, rules) = read_input(input);
-    let valid_names = names.iter().filter(|n| rules.is_satisfied_by(&n));
+    let valid_names = names.iter().filter(|n| rules.is_satisfied_by(n));
 
     let mut words_set: HashSet<String> = HashSet::new();
     for name in valid_names {

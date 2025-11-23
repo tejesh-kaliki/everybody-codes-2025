@@ -69,7 +69,7 @@ fn parse_input(input: &str) -> Complex {
 
     let x: i64 = values.next().unwrap().trim().parse().unwrap();
     let y: i64 = values.next().unwrap().trim().parse().unwrap();
-    Complex { x: x, y: y }
+    Complex { x, y }
 }
 
 fn part1(input: &str) -> Complex {

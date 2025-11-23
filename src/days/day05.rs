@@ -15,7 +15,7 @@ pub fn run() {
     );
 }
 
-#[derive(PartialEq, Eq, PartialOrd)]
+#[derive(PartialEq, Eq)]
 struct SpineSegment {
     center: i32,
     left: Option<i32>,
@@ -24,7 +24,7 @@ struct SpineSegment {
 
 impl SpineSegment {
     fn score(&self) -> i32 {
-        let nums: Vec<String> = vec![self.left, Some(self.center), self.right]
+        let nums: Vec<String> = [self.left, Some(self.center), self.right]
             .iter()
             .filter(|x| x.is_some())
             .map(|x| x.unwrap().to_string())
@@ -36,6 +36,12 @@ impl SpineSegment {
 impl Ord for SpineSegment {
     fn cmp(&self, other: &Self) -> Ordering {
         self.score().cmp(&other.score())
+    }
+}
+
+impl PartialOrd for SpineSegment {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
     }
 }
 
@@ -77,6 +83,7 @@ impl PartialOrd for Sword {
 
 fn sword_from_text(sword: &str) -> Sword {
     let (id, nums) = sword.trim().split_once(":").unwrap();
+    let id: i32 = id.parse().unwrap();
     let items: Vec<i32> = nums.split(",").map(|i| i.parse().unwrap()).collect();
 
     let mut spines: Vec<SpineSegment> = Vec::new();
@@ -104,10 +111,7 @@ fn sword_from_text(sword: &str) -> Sword {
         }
     }
 
-    Sword {
-        id: id.parse().unwrap(),
-        spines: spines,
-    }
+    Sword { id, spines }
 }
 
 fn get_sword_quality(sword: &str) -> i64 {
